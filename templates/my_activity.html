@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Activity</title>
+
+    <link rel="stylesheet"
+ href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <h1>My Account Activity</h1>
+
+    <h3>Username: {{ username }}</h3>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Activity</th>
+            <th>Status</th>
+            <th>Risk</th>
+            <th>IP Address</th>
+            <th>Timestamp</th>
+        </tr>
+
+        {% for log in logs %}
+
+        <tr>
+            <td>{{ log.activity }}</td>
+            <td>{{ log.status }}</td>
+            <td>{{ log.risk_level }}</td>
+            <td>{{ log.ip_address or "Unknown" }}</td>
+            <td>{{ log.timestamp }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

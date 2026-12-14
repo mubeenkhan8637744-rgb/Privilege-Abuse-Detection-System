@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard Statistics</title>
+
+    <link rel="stylesheet"
+ href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+   <div class="card">
+    <h3>Total Users</h3>
+    <h1>{{ total_users }}</h1>
+</div>
+
+<div class="card">
+    <h3>Total Activities</h3>
+    <h1>{{ total_activities }}</h1>
+</div>
+
+<div class="card">
+    <h3>High Risk Activities</h3>
+    <h1>{{ high_risk }}</h1>
+</div>
+
+<div class="card">
+    <h3>Total Security Alerts</h3>
+    <h1>{{ total_alerts }}</h1>
+</div>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

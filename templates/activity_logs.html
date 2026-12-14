@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity Logs</title>
+
+    <link rel="stylesheet"
+  href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <h1>Activity Logs</h1>
+
+    <form method="GET" action="/activity-logs">
+
+        <label>Search Username:</label>
+        <input type="text" name="username"
+               value="{{ username }}"
+               placeholder="Enter username">
+
+        <br><br>
+
+        <label>Risk Level:</label>
+        <select name="risk">
+            <option value="">All Risks</option>
+            <option value="Low" {% if risk == "Low" %}selected{% endif %}>Low</option>
+            <option value="Medium" {% if risk == "Medium" %}selected{% endif %}>Medium</option>
+            <option value="High" {% if risk == "High" %}selected{% endif %}>High</option>
+        </select>
+
+        <br><br>
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="">All Statuses</option>
+            <option value="Success" {% if status == "Success" %}selected{% endif %}>Success</option>
+            <option value="Failed" {% if status == "Failed" %}selected{% endif %}>Failed</option>
+            <option value="Blocked" {% if status == "Blocked" %}selected{% endif %}>Blocked</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Apply Filters</button>
+        <a href="/activity-logs">Clear Filters</a>
+
+    </form>
+
+    <hr>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Activity</th>
+            <th>Status</th>
+            <th>Risk Level</th>
+            <th>IP Address</th>
+            <th>Timestamp</th>
+        </tr>
+
+        {% for log in logs %}
+        <tr>
+            <td>{{ log['id'] }}</td>
+            <td>{{ log['username'] }}</td>
+            <td>{{ log['activity'] }}</td>
+            <td>{{ log['status'] }}</td>
+            <td>{{ log['risk_level'] }}</td>
+            <td>{{ log['ip_address'] }}</td>
+            <td>{{ log['timestamp'] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% if not logs %}
+        <p>No activity records found.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

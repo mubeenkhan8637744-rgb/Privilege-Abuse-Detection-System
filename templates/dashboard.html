@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+</head>
+<body>
+
+    <h1>Privilege Abuse Detection System</h1>
+
+    <h2>Welcome, {{ username }}!</h2>
+
+    <h3>Your Role: {{ role }}</h3>
+
+    <hr>
+
+    {% if role == "Admin" %}
+
+        <h2>Admin Dashboard</h2>
+
+        <p>You have administrator access.</p>
+
+        <a href="/my-activity">View My Activity</a>
+
+        <a href="/users">Manage Users</a>
+        <br><br>
+
+        <a href="/alerts">View Security Alerts</a>
+
+        <a href="/dashboard-stats">View Dashboard Statistics</a>
+
+        <a href="/activity-logs">View All Activity Logs</a>
+
+        <h3>Security Reports</h3>
+
+<a href="/export-csv">Download CSV Report</a>
+
+<br><br>
+
+<a href="/export-pdf">Download PDF Report</a>
+    {% elif role == "Manager" %}
+
+        <h2>Manager Dashboard</h2>
+
+        <p>You have manager access.</p>
+
+        <a href="/my-activity">View My Activity</a>
+
+        <a href="/activity-logs">View Activity Logs</a>
+
+    {% else %}
+
+        <h2>Employee Dashboard</h2>
+
+        <p>You have employee access.</p>
+
+        <a href="/my-activity">View My Activity</a>
+
+        <p>You can access your own account dashboard.</p>
+
+    {% endif %}
+
+    <hr>
+
+    <a href="/logout">Logout</a>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Alerts</title>
+
+    <link rel="stylesheet"
+ href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <h1>Security Alerts</h1>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+    <hr>
+
+    {% if alerts %}
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Alert Message</th>
+            <th>Risk Level</th>
+            <th>Timestamp</th>
+        </tr>
+
+        {% for alert in alerts %}
+        <tr>
+            <td>{{ alert.id }}</td>
+            <td>{{ alert.username }}</td>
+            <td>{{ alert.alert_message }}</td>
+            <td>{{ alert.risk_level }}</td>
+            <td>{{ alert.timestamp }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No security alerts found.</p>
+
+    {% endif %}
+
+</body>
+</html>
